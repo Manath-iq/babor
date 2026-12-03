@@ -51,8 +51,10 @@ h1 em { display: block; width: fit-content; color: #999386; font: italic 400 1.2
 .hero-action { position: absolute; top: 52.5%; left: var(--gutter); }
 .hero-action p { color: #29241f; font-size: clamp(14px, 1.15cqw, 16px); line-height: 1.45; letter-spacing: -.012em; }
 .pill { display: grid; place-items: center; margin-top: 16px; width: clamp(150px, 14.6cqw, 210px); min-height: clamp(48px, 4.25cqw, 60px); border-radius: 99px; background: var(--paper); color: #2c2926; font-size: 14px; transition: transform .2s, background-color .2s; }
-.pill:hover { transform: translateY(-2px); background: white; }
-.pill:active { transform: translateY(0); }
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover { transform: translateY(-2px); background: white; }
+}
+.pill:active { transform: scale(.98); }
 .panel { padding: 0; width: min(460px, calc(100% - 32px)); max-height: 85dvh; border: 0; border-radius: 20px; background: var(--paper); color: var(--ink); }
 .panel::backdrop { background: rgb(39 33 29 / 43%); backdrop-filter: blur(4px); }
 .panel-inner { position: relative; padding: clamp(26px,4vw,44px); }
@@ -91,5 +93,6 @@ h1 em { display: block; width: fit-content; color: #999386; font: italic 400 1.2
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0s !important; }
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+  .pill:active { transform: none; }
 }

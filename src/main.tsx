@@ -1,5 +1,6 @@
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { flushSync } from 'react-dom'
 import '@fontsource/golos-text/cyrillic-400.css'
 import '@fontsource/golos-text/latin-400.css'
 import '@fontsource/cormorant-garamond/cyrillic-400-italic.css'
@@ -8,16 +9,20 @@ import '@fontsource/cormorant-garamond/cyrillic-500.css'
 import '@fontsource/cormorant-garamond/latin-500.css'
 import { About, Contacts, Footer, Gift, Method, Services, Star } from './Sections'
 import { SalonDialog, type Panel } from './SalonDialog'
+import { ServicePage } from './ServicePage'
+import { directions } from './salon'
+import { homeUrl, imageUrl, serviceUrl } from './paths'
 import './styles.css'
 import './sections.css'
+import './service-page.css'
 
 const navLinks = [['about','О нас'],['services','Услуги'],['certificate','Сертификаты'],['contacts','Контакты']]
 
 function Header() {
   const menu = useRef<HTMLDivElement>(null)
-  const links = navLinks.map(([id, name]) => <a key={id} href={'#' + id} onClick={() => menu.current?.hidePopover()}>{name}</a>)
+  const links = navLinks.map(([id, name]) => <a key={id} href={homeUrl + '#' + id} onClick={() => menu.current?.hidePopover()}>{name}</a>)
   return <header className="header">
-    <a className="brand" href="#home" aria-label="BABOR — на главную"><img src="./images/logo.svg" alt="BABOR" /></a>
+    <a className="brand" href={homeUrl} aria-label="BABOR — на главную"><img src={imageUrl('logo.svg')} alt="BABOR" /></a>
     <nav className="desktop-nav" aria-label="Основная навигация">{links}</nav>
     <button className="menu-toggle" popoverTarget="mobile-menu" aria-label="Меню"><span /><span /></button>
     <div ref={menu} className="mobile-menu" id="mobile-menu" popover="auto">
@@ -34,9 +39,9 @@ function Hero({ onBook }: { onBook: () => void }) {
       <div className="specialties"><Star /><p>косметология<br />уход за лицом<br />эстетика тела</p></div>
     </div>
     <div className="thumbnails" aria-hidden="true">
-      <img src="./images/body.webp" alt="" /><img src="./images/face.webp" alt="" />
+      <img src={imageUrl('body.webp')} alt="" /><img src={imageUrl('face.webp')} alt="" />
     </div>
-    <img className="portrait" src="./images/portrait.webp" width="2105" height="747" fetchPriority="high" alt="" />
+    <img className="portrait" src={imageUrl('portrait.webp')} width="2105" height="747" fetchPriority="high" alt="" />
     <div className="hero-action">
       <p>Уход за лицом и телом<br />в Нижнекамске</p>
       <button className="pill" onClick={onBook}>Записаться</button>
@@ -45,6 +50,7 @@ function Hero({ onBook }: { onBook: () => void }) {
 }
 
 function App() {
+  const direction = directions.find(item => window.location.pathname.replace(/\/?$/, '/') === serviceUrl(item.id))
   const [panel, setPanel] = useState<Panel | null>(null)
   const main = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -57,19 +63,36 @@ function App() {
         }
       })
     }, { threshold: .12 })
-    main.current.querySelectorAll('[data-reveal]').forEach(node => observer.observe(node))
-    return () => observer.disconnect()
+    const elements = main.current.querySelectorAll<HTMLElement>('[data-reveal]')
+    elements.forEach(node => {
+      // Only arm offscreen content; initial content and restored scroll stay visible.
+      if (node.getBoundingClientRect().top >= window.innerHeight) node.classList.add('reveal-pending')
+      observer.observe(node)
+    })
+    return () => {
+      observer.disconnect()
+      elements.forEach(node => node.classList.remove('reveal-pending', 'in-view'))
+    }
   }, [])
+  useEffect(() => {
+    if (direction) document.title = `${direction.name} — услуги и цены | BABOR Нижнекамск`
+    const target = document.getElementById(window.location.hash.slice(1))
+    target?.scrollIntoView({ behavior: 'instant' })
+  }, [direction])
   const onBook = () => setPanel({ kind: 'booking' })
   return <div id="home">
+    <a className="skip-link" href="#main-content">Перейти к содержимому</a>
     <Header />
-    <main ref={main}>
+    <main ref={main} id="main-content">
+      {direction ? <ServicePage id={direction.id} onBook={onBook} /> : <>
       <Hero onBook={onBook} />
-      <About /><Services onPrices={id => setPanel({ kind: 'prices', id })} />
+      <About /><Services />
       <Method /><Gift onGift={() => setPanel({ kind: 'gift' })} /><Contacts />
+      </>}
     </main>
     <Footer />
-    {panel && <SalonDialog panel={panel} onBook={onBook} onClose={() => setPanel(null)} />}
+    {panel && <SalonDialog panel={panel} onClose={() => setPanel(null)} />}
   </div>
 }
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
+// Commit the above-the-fold DOM before the render-blocking entry module finishes.
+flushSync(() => createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>))

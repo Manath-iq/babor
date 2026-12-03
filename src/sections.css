@@ -78,9 +78,7 @@ footer > div:last-child { flex-wrap: wrap; justify-content: end; }
 footer img { width: 76px; height: auto; }
 body:has(dialog[open]) { overflow: hidden; }
 .panel h2:focus { outline: none; }
-.price-dialog { width: min(620px, calc(100% - 32px)); overscroll-behavior: contain; }
-.price-dialog .close { position: sticky; float: right; top: 8px; margin: -12px -12px 0 0; background: var(--paper); border-radius: 50%; }
-.price-note, .gift-note { font-size: 14px; line-height: 1.5; color: var(--secondary); }
+.gift-note { font-size: 14px; line-height: 1.5; color: var(--secondary); }
 .gift-note { margin: 0 0 15px; }
 .price-group { margin: 26px 0 12px; }
 .price-group h3 { margin: 0 0 8px; font: 500 26px/1.1 var(--serif); }
@@ -90,7 +88,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .price-group small { display: block; margin-top: 3px; color: var(--secondary); }
 .dark-pill { background: var(--ink); color: white; }
 .dark-pill:hover { background: #47433d; }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .text-link:hover span { transform: translate(2px,-2px); }
   .step-controls button:hover { background: #ece7df; }
   .social a:hover, footer a:hover, .contacts address a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -102,9 +100,15 @@ body:has(dialog[open]) { overflow: hidden; }
   .portrait { animation: portrait-in .95s var(--ease) backwards; transform-origin: 64% bottom; }
   .thumbnails img, .specialties, .hero-action { animation: settle-in .65s .13s var(--ease) backwards; }
   .thumbnails img:nth-child(2) { animation-delay: .22s; }
-  [data-reveal].in-view { animation: settle-in .7s var(--ease) both; }
-  .swap-photo { animation: photo-in .52s var(--ease); }
-  .panel[open] { animation: panel-in .32s var(--ease); }
+  [data-reveal].reveal-pending { opacity: 0; transform: translateY(18px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+  [data-reveal].in-view, [data-reveal]:focus-within { opacity: 1; transform: none; }
+  .swap-photo { animation: photo-in .28s var(--ease); }
+  .panel[open] { animation: panel-in .25s var(--ease); }
+  .panel[open]::backdrop { animation: backdrop-in .25s var(--ease); }
+  .panel.is-closing::backdrop { opacity: 0; transition: opacity .18s var(--ease); }
+  .mobile-menu { opacity: 0; transform: translateY(-6px) scale(.97); transform-origin: top right; transition: opacity .2s var(--ease), transform .2s var(--ease), display .2s allow-discrete, overlay .2s allow-discrete; }
+  .mobile-menu:popover-open { opacity: 1; transform: none; }
+  @starting-style { .mobile-menu:popover-open { opacity: 0; transform: translateY(-6px) scale(.97); } }
   .step-text > div { animation: settle-in .25s ease-out; }
   @keyframes title-in { from { opacity: 0; clip-path: inset(0 -8% 95% -8%); transform: translateY(.22em); } to { opacity: 1; clip-path: inset(-25% -8% -35% -8%); transform: translateY(0); } }
   @keyframes portrait-in { from { transform: translateY(16px) scale(1.025); } }
@@ -112,6 +116,7 @@ body:has(dialog[open]) { overflow: hidden; }
   @keyframes settle-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes photo-in { from { opacity: .5; transform: scale(1.035); } }
   @keyframes panel-in { from { opacity: 0; transform: translateY(9px) scale(.99); } }
+  @keyframes backdrop-in { from { opacity: 0; } }
   @supports (animation-timeline: view()) {
     .gift-photo img { animation: gift-pan linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
     @keyframes gift-pan { from { transform: scale(1.09) translateY(-2.2%); } to { transform: scale(1.09) translateY(2.2%); } }

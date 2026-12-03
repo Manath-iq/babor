@@ -1,4 +1,4 @@
-import catalog from './catalog.json'
+import catalog from './catalog.json' with { type: 'json' }
 
 export const salon = {
   tel: 'tel:+79196319988',
