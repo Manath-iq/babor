@@ -106,7 +106,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .panel[open] { animation: panel-in .25s var(--ease); }
   .panel[open]::backdrop { animation: backdrop-in .25s var(--ease); }
   .panel.is-closing::backdrop { opacity: 0; transition: opacity .18s var(--ease); }
-  .mobile-menu { opacity: 0; transform: translateY(-6px) scale(.97); transform-origin: top right; transition: opacity .2s var(--ease), transform .2s var(--ease), display .2s allow-discrete, overlay .2s allow-discrete; }
+  .mobile-menu { opacity: 0; transform: translateY(-6px) scale(.97); transform-origin: top right; transition: opacity .2s var(--ease), transform .2s var(--ease), display .2s, overlay .2s; transition-behavior: allow-discrete; }
   .mobile-menu:popover-open { opacity: 1; transform: none; }
   @starting-style { .mobile-menu:popover-open { opacity: 0; transform: translateY(-6px) scale(.97); } }
   .step-text > div { animation: settle-in .25s ease-out; }

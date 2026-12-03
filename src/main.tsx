@@ -10,17 +10,21 @@ import '@fontsource/cormorant-garamond/latin-500.css'
 import { About, Contacts, Footer, Gift, Method, Services, Star } from './Sections'
 import { SalonDialog, type Panel } from './SalonDialog'
 import { ServicePage } from './ServicePage'
+import { ContentPage } from './ContentPage'
+import { pages } from './pages'
 import { directions } from './salon'
-import { homeUrl, imageUrl, serviceUrl } from './paths'
+import { homeUrl, imageUrl, pageUrl, serviceUrl } from './paths'
 import './styles.css'
 import './sections.css'
 import './service-page.css'
 
-const navLinks = [['about','О нас'],['services','Услуги'],['certificate','Сертификаты'],['contacts','Контакты']]
-
 function Header() {
   const menu = useRef<HTMLDivElement>(null)
-  const links = navLinks.map(([id, name]) => <a key={id} href={homeUrl + '#' + id} onClick={() => menu.current?.hidePopover()}>{name}</a>)
+  const path = window.location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/')
+  const links = pages.map(({id, name}) => <a key={id} href={pageUrl(id)}
+    aria-current={path === pageUrl(id) ? 'page' : undefined}
+    data-active={path.startsWith(pageUrl(id))}
+    onClick={() => menu.current?.hidePopover?.()}>{name}</a>)
   return <header className="header">
     <a className="brand" href={homeUrl} aria-label="BABOR — на главную"><img src={imageUrl('logo.svg')} alt="BABOR" /></a>
     <nav className="desktop-nav" aria-label="Основная навигация">{links}</nav>
@@ -50,7 +54,9 @@ function Hero({ onBook }: { onBook: () => void }) {
 }
 
 function App() {
-  const direction = directions.find(item => window.location.pathname.replace(/\/?$/, '/') === serviceUrl(item.id))
+  const path = window.location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/')
+  const direction = directions.find(item => path === serviceUrl(item.id))
+  const page = pages.find(item => path === pageUrl(item.id))
   const [panel, setPanel] = useState<Panel | null>(null)
   const main = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -76,15 +82,17 @@ function App() {
   }, [])
   useEffect(() => {
     if (direction) document.title = `${direction.name} — услуги и цены | BABOR Нижнекамск`
+    if (page) document.title = `${page.name} | BABOR Нижнекамск`
     const target = document.getElementById(window.location.hash.slice(1))
     target?.scrollIntoView({ behavior: 'instant' })
-  }, [direction])
+  }, [direction, page])
   const onBook = () => setPanel({ kind: 'booking' })
   return <div id="home">
     <a className="skip-link" href="#main-content">Перейти к содержимому</a>
     <Header />
     <main ref={main} id="main-content">
-      {direction ? <ServicePage id={direction.id} onBook={onBook} /> : <>
+      {direction ? <ServicePage id={direction.id} onBook={onBook} /> : page ?
+        <ContentPage id={page.id} onBook={onBook} onGift={() => setPanel({ kind: 'gift' })} /> : <>
       <Hero onBook={onBook} />
       <About /><Services />
       <Method /><Gift onGift={() => setPanel({ kind: 'gift' })} /><Contacts />

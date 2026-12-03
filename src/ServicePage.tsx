@@ -1,5 +1,5 @@
 import { directions, salon, type DirectionId } from './salon'
-import { homeUrl, imageUrl, serviceUrl } from './paths'
+import { homeUrl, imageUrl, pageUrl, serviceUrl } from './paths'
 import { PriceList } from './PriceList'
 
 export function ServicePage({ id, onBook }: { id: DirectionId, onBook: () => void }) {
@@ -9,7 +9,7 @@ export function ServicePage({ id, onBook }: { id: DirectionId, onBook: () => voi
     <section className="service-intro" aria-labelledby="service-title">
       <nav className="breadcrumbs" aria-label="Хлебные крошки">
         <a href={homeUrl}>Главная</a><span aria-hidden="true">/</span>
-        <a href={homeUrl + '#services'}>Услуги</a><span aria-hidden="true">/</span>
+        <a href={pageUrl('services')}>Услуги</a><span aria-hidden="true">/</span>
         <span aria-current="page">{direction.name}</span>
       </nav>
       <div className="service-intro-grid">

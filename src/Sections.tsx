@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { directions, ritual, salon, type DirectionId } from './salon'
-import { imageUrl, serviceUrl } from './paths'
+import { imageUrl, pageUrl, serviceUrl } from './paths'
+import { pages } from './pages'
 
 export function Star() {
   return <span className="star" aria-hidden="true" />
@@ -26,7 +27,8 @@ export function Services() {
   const [imageId, setImage] = useState<DirectionId>('face')
   const current = directions.find(item => item.id === imageId)!
   return <section className="services section-space" id="services" aria-labelledby="services-title">
-    <h2 className="section-title" id="services-title" data-reveal>Услуги <em>и цены</em></h2>
+    <div className="section-heading-row"><h2 className="section-title" id="services-title" data-reveal>Услуги <em>и цены</em></h2>
+      <a className="text-link" href={pageUrl('services')}>Все направления <span aria-hidden="true">↗</span></a></div>
     <div className="service-layout">
       <div className="service-photo photo-window" data-reveal><img key={current.id} className="swap-photo" src={imageUrl(current.image + '.webp')} alt={current.alt} width="1152" height="864" loading="lazy" /></div>
       <div className="direction-list">
@@ -101,6 +103,7 @@ export function Contacts() {
 export function Footer() {
   return <footer><div><img src={imageUrl('logo.svg')} alt="BABOR" width="96" height="38" loading="lazy" /><p>ООО «Медицинский центр Бабор»<br />Лицензия ЛО-16-01-007569</p></div>
     <p>Для медицинских процедур имеются противопоказания. Необходима консультация специалиста.</p>
-    <div><a href={salon.privacy}>Политика конфиденциальности</a><a href="#home">Наверх ↑</a></div>
+    <div className="footer-links"><nav aria-label="Разделы сайта">{pages.map(page => <a key={page.id} href={pageUrl(page.id)}>{page.name}</a>)}</nav>
+      <a href={salon.privacy}>Политика конфиденциальности</a><a href="#home">Наверх ↑</a></div>
   </footer>
 }
