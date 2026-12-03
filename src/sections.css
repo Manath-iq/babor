@@ -77,7 +77,7 @@ footer > p { max-width: 38ch; }
 footer > div:last-child { flex-wrap: wrap; justify-content: end; }
 footer img { width: 76px; height: auto; }
 body:has(dialog[open]) { overflow: hidden; }
-.panel h2:focus { outline: none; }
+.panel h2:focus-visible { outline: 2px solid #665344; outline-offset: 5px; }
 .gift-note { font-size: 14px; line-height: 1.5; color: var(--secondary); }
 .gift-note { margin: 0 0 15px; }
 .price-group { margin: 26px 0 12px; }

@@ -1,9 +1,10 @@
-import { directions, salon, type DirectionId } from './salon'
+import { directions, procedures, salon, type DirectionId } from './salon'
 import { homeUrl, imageUrl, pageUrl, serviceUrl } from './paths'
 import { PriceList } from './PriceList'
 
 export function ServicePage({ id, onBook }: { id: DirectionId, onBook: () => void }) {
   const direction = directions.find(item => item.id === id)!
+  const groups = [...new Set(procedures[id].map(row => row.group))]
 
   return <>
     <section className="service-intro" aria-labelledby="service-title">
@@ -31,15 +32,20 @@ export function ServicePage({ id, onBook }: { id: DirectionId, onBook: () => voi
         <h2 className="section-title" id="prices-title">Процедуры <em>и цены</em></h2>
         <p>Цены по данным салона. Уточните стоимость, длительность и свободное время у администратора.</p>
         <a className="text-link" href={salon.tel}>{salon.phone}</a>
+        <button className="text-link price-help" onClick={onBook}>Помочь с выбором процедуры</button>
+        {groups.length > 1 && <nav className="price-index" aria-label="Категории прайса">
+          {groups.map((group, index) => <a key={group} href={`#price-${id}-${index}`}>{group}</a>)}
+        </nav>}
+        <p className="price-source-note">Названия процедур ведут к подробному описанию на сайте салона babor-nk.ru.</p>
       </div>
       <PriceList id={id} />
     </section>
     <section className="service-booking section-space" aria-labelledby="booking-title">
       <div data-reveal>
-        <h2 className="section-title" id="booking-title">Начнём <em>с вашего пожелания</em></h2>
-        <p>Поможем выбрать услугу и удобное время. Для медицинских процедур необходима консультация специалиста.</p>
+        <h2 className="section-title" id="booking-title">Запись <em>в BABOR</em></h2>
+        <p>Позвоните или напишите администратору, чтобы выбрать процедуру и время. Для медицинских процедур необходима консультация специалиста.</p>
       </div>
-      <button className="pill dark-pill" onClick={onBook}>Обсудить запись</button>
+      <button className="pill dark-pill" onClick={onBook}>Записаться</button>
     </section>
     <section className="related-services section-space" aria-labelledby="related-title">
       <h2 id="related-title">Другие направления</h2>

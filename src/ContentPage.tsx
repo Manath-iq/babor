@@ -11,7 +11,10 @@ export function ContentPage({ id, onBook, onGift }: { id: PageId, onBook: () => 
         <a href={homeUrl}>Главная</a><span aria-hidden="true">/</span><span aria-current="page">{page.name}</span>
       </nav>
       <h1>{page.name}</h1>
-      <p>{page.description}</p>
+      <p>{id === 'services' ? 'Выберите направление — внутри процедуры, длительность и стоимость.' : page.description}</p>
+      {id === 'services' && <nav className="catalog-index" aria-label="Быстрый выбор направления">
+        {directions.map(item => <a key={item.id} href={serviceUrl(item.id)}>{item.name}</a>)}
+      </nav>}
     </div>
     {id === 'services' && <section className="service-catalog section-space" aria-label="Направления услуг">
       {directions.map(item => <a className="catalog-item" key={item.id} href={serviceUrl(item.id)}>
@@ -20,6 +23,8 @@ export function ContentPage({ id, onBook, onGift }: { id: PageId, onBook: () => 
         <p>{item.description}</p><span className="text-link">Процедуры и цены</span>
       </a>)}
     </section>}
+    {id === 'services' && <div className="catalog-help section-space"><p>Не знаете, какую процедуру выбрать?</p>
+      <button className="text-link" onClick={onBook}>Спросить администратора</button></div>}
     {id === 'about' && <><About /><Method />
       <section className="page-next section-space"><h2 className="section-title">Найдите <em>свой уход</em></h2>
         <a className="pill dark-pill" href={pageUrl('services')}>Выбрать услугу</a></section>

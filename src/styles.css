@@ -2,7 +2,7 @@
   --paper: #fbfaf8;
   --ink: #302f2c;
   --stone: #ac9f94;
-  --muted: #817c70;
+  --muted: #6f6a60;
   --sand: #b6b1a3;
   --gutter: clamp(32px, 6.4vw, 150px);
   --sans: 'Golos Text', Arial, sans-serif;
@@ -20,7 +20,7 @@ body, h1, h2, p { margin: 0; }
 button, a { color: inherit; font: inherit; }
 button { border: 0; background: none; padding: 0; cursor: pointer; }
 a { text-decoration: none; }
-button:focus-visible, a:focus-visible { outline: 2px solid #665344; outline-offset: 5px; }
+button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline: 2px solid #665344; outline-offset: 5px; }
 img { display: block; }
 #home { container-type: inline-size; }
 .header {
@@ -52,7 +52,7 @@ h1 em { display: block; width: fit-content; color: #999386; font: italic 400 1.2
 .hero-action p { color: #29241f; font-size: clamp(14px, 1.15cqw, 16px); line-height: 1.45; letter-spacing: -.012em; }
 .pill { display: grid; place-items: center; margin-top: 16px; width: clamp(150px, 14.6cqw, 210px); min-height: clamp(48px, 4.25cqw, 60px); border-radius: 99px; background: var(--paper); color: #2c2926; font-size: 14px; transition: transform .2s, background-color .2s; }
 @media (hover: hover) and (pointer: fine) {
-  .pill:hover { transform: translateY(-2px); background: white; }
+  .pill:hover { background: white; }
 }
 .pill:active { transform: scale(.98); }
 .panel { padding: 0; width: min(460px, calc(100% - 32px)); max-height: 85dvh; border: 0; border-radius: 20px; background: var(--paper); color: var(--ink); }

@@ -5,8 +5,8 @@ export function PriceList({ id }: { id: DirectionId }) {
   const groups = [...new Set(rows.map(row => row.group))]
 
   return <div className="price-groups">
-    {groups.map(group => <section key={group} className="price-group">
-      <h3>{group}</h3>
+    {groups.map((group, index) => <section key={group} className="price-group">
+      <h3 id={`price-${id}-${index}`} tabIndex={-1}>{group}</h3>
       <ul>{rows.filter(row => row.group === group).map(row =>
         <li key={row.source + row.name}>
           <div>
