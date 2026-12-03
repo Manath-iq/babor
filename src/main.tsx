@@ -3,25 +3,19 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource/golos-text/cyrillic-400.css'
 import '@fontsource/golos-text/latin-400.css'
 import '@fontsource/cormorant-garamond/cyrillic-400-italic.css'
-import { salon } from './salon'
+import '@fontsource/cormorant-garamond/latin-400-italic.css'
+import '@fontsource/cormorant-garamond/cyrillic-500.css'
+import '@fontsource/cormorant-garamond/latin-500.css'
+import { About, Contacts, Footer, Gift, Method, Services, Star } from './Sections'
+import { SalonDialog, type Panel } from './SalonDialog'
 import './styles.css'
+import './sections.css'
 
-type Panel = 'services' | 'booking' | 'contacts'
-type PanelAction = { openPanel: (panel: Panel) => void }
+const navLinks = [['about','О нас'],['services','Услуги'],['certificate','Сертификаты'],['contacts','Контакты']]
 
-function Star() {
-  return <span className="star" aria-hidden="true" />
-}
-
-function Header({ openPanel }: PanelAction) {
+function Header() {
   const menu = useRef<HTMLDivElement>(null)
-  const closeMenu = () => menu.current?.hidePopover()
-  const links = <>
-    <a href="#about" onClick={closeMenu}>О нас</a>
-    <button onClick={() => { closeMenu(); openPanel('services') }}>Услуги</button>
-    <a href={salon.certificates}>Сертификаты</a>
-    <button onClick={() => { closeMenu(); openPanel('contacts') }}>Контакты</button>
-  </>
+  const links = navLinks.map(([id, name]) => <a key={id} href={'#' + id} onClick={() => menu.current?.hidePopover()}>{name}</a>)
   return <header className="header">
     <a className="brand" href="#home" aria-label="BABOR — на главную"><img src="./images/logo.svg" alt="BABOR" /></a>
     <nav className="desktop-nav" aria-label="Основная навигация">{links}</nav>
@@ -32,11 +26,11 @@ function Header({ openPanel }: PanelAction) {
   </header>
 }
 
-function Hero({ openPanel }: PanelAction) {
+function Hero({ onBook }: { onBook: () => void }) {
   return <section className="hero" aria-labelledby="hero-title">
     <div className="backdrop" />
     <div className="hero-heading">
-      <h1 id="hero-title">Институт <em>красоты</em></h1>
+      <h1 id="hero-title"><span className="title-line"><span>Институт</span></span>{' '}<em className="title-line"><span>красоты</span></em></h1>
       <div className="specialties"><Star /><p>косметология<br />уход за лицом<br />эстетика тела</p></div>
     </div>
     <div className="thumbnails" aria-hidden="true">
@@ -44,53 +38,38 @@ function Hero({ openPanel }: PanelAction) {
     </div>
     <img className="portrait" src="./images/portrait.webp" width="2105" height="747" fetchPriority="high" alt="" />
     <div className="hero-action">
-      <p>Уход за лицом и телом<br />на косметике BABOR</p>
-      <button className="pill" onClick={() => openPanel('booking')}>Записаться</button>
+      <p>Уход за лицом и телом<br />в Нижнекамске</p>
+      <button className="pill" onClick={onBook}>Записаться</button>
     </div>
   </section>
 }
 
-function SalonPanel({ panel, onClose }: { panel: Panel, onClose: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const element = dialog.current!
-    element.showModal()
-    return () => { element.close() }
-  }, [])
-  return <dialog ref={dialog} className="panel" aria-labelledby="panel-title" onCancel={onClose}
-    onClick={event => { if (event.target === dialog.current) onClose() }}>
-    <div className="panel-inner">
-      <button className="close" aria-label="Закрыть" onClick={onClose}>×</button>
-      <Star />
-      <h2 id="panel-title">{panel === 'services' ? 'Услуги' : panel === 'contacts' ? 'Контакты' : 'Запись в BABOR'}</h2>
-      {panel === 'services' ? <div className="service-list">
-        {salon.services.map(([name, url]) => <a href={url} key={url}>{name}<span aria-hidden="true">↗</span></a>)}
-      </div> : <>
-        <p className="address">{salon.address}<br />{salon.hours}</p>
-        <a className="phone" href={salon.tel}>{salon.phone}</a>
-        <div className="contact-links"><a href={salon.telegram}>Написать в Telegram ↗</a>
-          {panel === 'contacts' && <a href={salon.contacts}>Как добраться ↗</a>}
-        </div>
-      </>}
-    </div>
-  </dialog>
-}
-
 function App() {
   const [panel, setPanel] = useState<Panel | null>(null)
+  const main = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (!main.current || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: .12 })
+    main.current.querySelectorAll('[data-reveal]').forEach(node => observer.observe(node))
+    return () => observer.disconnect()
+  }, [])
+  const onBook = () => setPanel({ kind: 'booking' })
   return <div id="home">
-    <Header openPanel={setPanel} />
-    <main>
-      <Hero openPanel={setPanel} />
-      <section id="about" className="about" aria-labelledby="about-title">
-        <div><h2 id="about-title"><Star />О нас</h2>
-          <p>В нашем салоне в Нижнекамске мы объединили косметологию, уход за телом, парикмахерский зал и ногтевой сервис.</p>
-        </div>
-        <img src="./images/face.webp" width="660" height="440" loading="lazy" alt="Уход за кожей лица" />
-      </section>
+    <Header />
+    <main ref={main}>
+      <Hero onBook={onBook} />
+      <About /><Services onPrices={id => setPanel({ kind: 'prices', id })} />
+      <Method /><Gift onGift={() => setPanel({ kind: 'gift' })} /><Contacts />
     </main>
-    {panel && <SalonPanel panel={panel} onClose={() => setPanel(null)} />}
+    <Footer />
+    {panel && <SalonDialog panel={panel} onBook={onBook} onClose={() => setPanel(null)} />}
   </div>
 }
-
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

@@ -1,0 +1,420 @@
+{
+  "face": [
+    {
+      "group": "Уход по типу кожи",
+      "name": "Activator коллагена",
+      "price": "7 000 ₽",
+      "time": "75 мин",
+      "source": "faces/caring/activator.html"
+    },
+    {
+      "group": "Уход по типу кожи",
+      "name": "Digital детокс",
+      "price": "7 000 ₽",
+      "time": "75 мин",
+      "source": "faces/caring/detox.html"
+    },
+    {
+      "group": "Уход по типу кожи",
+      "name": "High Skin Refiner — лифтинг-эксперт",
+      "price": "9 300 ₽",
+      "time": "90 мин",
+      "source": "faces/caring/lifting.html"
+    },
+    {
+      "group": "Уход по типу кожи",
+      "name": "Smart-скульптор",
+      "price": "7 000 ₽",
+      "time": "75 мин",
+      "source": "faces/caring/smart-sculptor.html"
+    },
+    {
+      "group": "Уход по типу кожи",
+      "name": "Stress контроль",
+      "price": "7 000 ₽",
+      "time": "75 мин",
+      "source": "faces/caring/stress-control.html"
+    },
+    {
+      "group": "Уход по типу кожи",
+      "name": "Superfood витаминный",
+      "price": "7 000 ₽",
+      "time": "75 мин",
+      "source": "faces/caring/superfood.html"
+    },
+    {
+      "group": "Уход по типу кожи",
+      "name": "Золото Марокко",
+      "price": "7 000 ₽",
+      "time": "75 мин",
+      "source": "faces/caring/morocco.html"
+    },
+    {
+      "group": "Уход по типу кожи",
+      "name": "Совершенство кожи",
+      "price": "7 000 ₽",
+      "time": "75 мин",
+      "source": "faces/caring/perfection.html"
+    },
+    {
+      "group": "Космецевтический уход",
+      "name": "REPAIR — восстанавливающий уход",
+      "price": "8 700 ₽",
+      "time": "90 мин",
+      "source": "faces/cosmetic/intence.html"
+    },
+    {
+      "group": "Космецевтический уход",
+      "name": "Уход HYDRATING упругость и свежесть",
+      "price": "11 500 ₽",
+      "time": "90 мин",
+      "source": "faces/cosmetic/hydrating.html"
+    },
+    {
+      "group": "Космецевтический уход",
+      "name": "Уход LIFTING подтяжка и омоложение",
+      "price": "10 800 ₽",
+      "time": "90 мин",
+      "source": "faces/cosmetic/lifting.html"
+    },
+    {
+      "group": "Космецевтический уход",
+      "name": "Уход PURITY глубокое очищение для проблемной и жирной кожи",
+      "price": "8 700 ₽",
+      "time": "90 мин",
+      "source": "faces/cosmetic/purity.html"
+    },
+    {
+      "group": "Чистка",
+      "name": "Уход-чистка SKINOVAGE",
+      "price": "7 000 ₽",
+      "time": "75 мин",
+      "source": "faces/cleaning/caring.html"
+    },
+    {
+      "group": "Чистка",
+      "name": "Чистка для проблемной кожи",
+      "price": "5 100 ₽",
+      "time": "120 мин",
+      "source": "faces/cleaning/problem-skin.html"
+    },
+    {
+      "group": "Массаж лица",
+      "name": "Массаж лица",
+      "price": "3 900–4 800 ₽",
+      "time": "60 мин",
+      "source": "faces/massage.html"
+    },
+    {
+      "group": "Пилинги",
+      "name": "Biorepeel пилинг",
+      "price": "4 100 ₽",
+      "time": "30 мин",
+      "source": "faces/pilling/biorep.html"
+    },
+    {
+      "group": "Пилинги",
+      "name": "Желтый (ретиноевый) пилинг",
+      "price": "6 100 ₽",
+      "time": "45 мин",
+      "source": "faces/pilling/yellow.html"
+    },
+    {
+      "group": "Инъекционная косметология",
+      "name": "Биоревитализация",
+      "price": "от 10 000 ₽",
+      "time": "60 мин",
+      "source": "faces/injection/bio.html"
+    },
+    {
+      "group": "Инъекционная косметология",
+      "name": "Ботулинотерапия",
+      "price": "от 400 ₽/ед.",
+      "time": "60 мин",
+      "source": "faces/injection/botul.html"
+    },
+    {
+      "group": "Инъекционная косметология",
+      "name": "Контурная пластика лица",
+      "price": "от 19 000 ₽",
+      "time": "60 мин",
+      "source": "faces/injection/contour.html"
+    },
+    {
+      "group": "Инъекционная косметология",
+      "name": "Плазмолифтинг",
+      "price": "от 4 200 ₽",
+      "time": "60 мин",
+      "source": "faces/injection/plasma.html"
+    }
+  ],
+  "body": [
+    {
+      "group": "SPA для тела",
+      "name": "SPA-программа",
+      "price": "8 800 ₽",
+      "time": "140 мин",
+      "source": "bodys/spa-treat/ocean.html"
+    },
+    {
+      "group": "Массаж",
+      "name": "Расслабляющий массаж Волны Океана",
+      "price": "5 600–5 900 ₽",
+      "time": "120 мин",
+      "source": "bodys/massage/ocean.html"
+    },
+    {
+      "group": "Массаж",
+      "name": "Целительная Сила Земли",
+      "price": "5 600–5 900 ₽",
+      "time": "120 мин",
+      "source": "bodys/massage/earth.html"
+    },
+    {
+      "group": "Массаж",
+      "name": "Общий массаж тела",
+      "price": "4 600–4 900 ₽",
+      "time": "120 мин",
+      "source": "bodys/massage/classic.html"
+    },
+    {
+      "group": "Массаж",
+      "name": "Тайский массаж ног",
+      "price": "2 300 ₽",
+      "time": "60 мин",
+      "source": "bodys/massage/tai.html"
+    },
+    {
+      "group": "Обертывания",
+      "name": "Тонизирующее кремовое обёртывание",
+      "price": "5 500 ₽",
+      "time": "60 мин",
+      "source": "bodys/wraps/tones.html"
+    },
+    {
+      "group": "Обертывания",
+      "name": "Лифтинг-обертывание",
+      "price": "5 500 ₽",
+      "time": "60 мин",
+      "source": "bodys/wraps/lifting.html"
+    },
+    {
+      "group": "Пилинги",
+      "name": "Масляно-солевой пилинг",
+      "price": "4 900 ₽",
+      "time": "50 мин",
+      "source": "bodys/pilling/salt-oil-pilling.html"
+    },
+    {
+      "group": "Пилинги",
+      "name": "Пенный пилинг с маслами",
+      "price": "8 300 ₽",
+      "time": "50 мин",
+      "source": "bodys/pilling/soap-oil-pilling.html"
+    }
+  ],
+  "hair": [
+    {
+      "group": "Стрижки",
+      "name": "Женская стрижка",
+      "price": "2 100 ₽",
+      "time": "90 мин",
+      "source": "hairs/haircut/women.html"
+    },
+    {
+      "group": "Окрашивание",
+      "name": "AirTouch",
+      "price": "от 14 000 ₽",
+      "time": "от 270 мин",
+      "source": "hairs/coloring/airtouch.html"
+    },
+    {
+      "group": "Укладки",
+      "name": "Укладка",
+      "price": "от 1 900 ₽",
+      "time": "60 мин",
+      "source": "hairs/laying.html"
+    },
+    {
+      "group": "Уход за волосами",
+      "name": "Уход за волосами Alfaparf",
+      "price": "от 3 300 ₽",
+      "time": "60 мин",
+      "source": "hairs/hair-care.html"
+    }
+  ],
+  "nails": [
+    {
+      "group": "Маникюр",
+      "name": "Маникюр по BABOR",
+      "price": "1 800–2 100 ₽",
+      "time": "90 мин",
+      "source": "nail/hand/manicure.html"
+    },
+    {
+      "group": "Маникюр",
+      "name": "Покрытие гель-лаком",
+      "price": "1 200 ₽",
+      "time": "45 мин",
+      "source": "nail/hand/gel-lac.html"
+    },
+    {
+      "group": "Педикюр",
+      "name": "Педикюр по BABOR",
+      "price": "2 700–3 100 ₽",
+      "time": "105 мин",
+      "source": "nail/legs/pedicure.html"
+    },
+    {
+      "group": "Педикюр",
+      "name": "Покрытие гель-лаком",
+      "price": "1 200 ₽",
+      "time": "45 мин",
+      "source": "nail/legs/gel-lac.html"
+    },
+    {
+      "group": "Для рук",
+      "name": "Парафинотерапия",
+      "price": "1 100 ₽",
+      "time": "45 мин",
+      "source": "nail/hand-care/parafin.html"
+    },
+    {
+      "group": "Для рук",
+      "name": "Пилинг / Маска для рук",
+      "price": "600 ₽",
+      "time": "20 мин",
+      "source": "nail/hand-care/pilling.html"
+    },
+    {
+      "group": "Для рук",
+      "name": "Мультивитаминный уход для рук",
+      "price": "900 ₽",
+      "time": "30 мин",
+      "source": "nail/hand-care/multivitamin.html"
+    },
+    {
+      "group": "Для ног",
+      "name": "Пилинг / Маска для ног",
+      "price": "600 ₽",
+      "time": "30 мин",
+      "source": "nail/legs-care/pilling.html"
+    },
+    {
+      "group": "Для ног",
+      "name": "Парафинотерапия",
+      "price": "1 500 ₽",
+      "time": "60 мин",
+      "source": "nail/legs-care/parafin.html"
+    }
+  ],
+  "men": [
+    {
+      "group": "Волосы",
+      "name": "Мужская стрижка",
+      "price": "1 900 ₽",
+      "time": "60 мин",
+      "source": "babor-men/haircut.html"
+    },
+    {
+      "group": "Волосы",
+      "name": "Тонирование",
+      "price": "3 000–3 500 ₽",
+      "time": "60 мин",
+      "source": "babor-men/toning.html"
+    },
+    {
+      "group": "Ногтевой сервис",
+      "name": "Мужской маникюр",
+      "price": "2 100 ₽",
+      "time": "90 мин",
+      "source": "babor-men/nails/hand.html"
+    },
+    {
+      "group": "Ногтевой сервис",
+      "name": "Мужской педикюр",
+      "price": "3 100 ₽",
+      "time": "105 мин",
+      "source": "babor-men/nails/legs.html"
+    },
+    {
+      "group": "Лицо и тело",
+      "name": "Витаминный уход BABOR",
+      "price": "7 000 ₽",
+      "time": "75 мин",
+      "source": "babor-men/caring/face-body/face/superfood.html"
+    },
+    {
+      "group": "Лицо и тело",
+      "name": "Уход Лифтинг",
+      "price": "10 800 ₽",
+      "time": "90 мин",
+      "source": "babor-men/caring/face-body/face/lifting.html"
+    },
+    {
+      "group": "Лицо и тело",
+      "name": "Массаж расслабляющий Волны Океана",
+      "price": "5 900 ₽",
+      "time": "120 мин",
+      "source": "babor-men/caring/face-body/body/waves.html"
+    },
+    {
+      "group": "Лицо и тело",
+      "name": "Тонизирующий массаж «Целительная сила земли»",
+      "price": "5 900 ₽",
+      "time": "120 мин",
+      "source": "babor-men/caring/face-body/body/earthpower_m.html"
+    },
+    {
+      "group": "Лицо и тело",
+      "name": "Масляно-солевой пилинг",
+      "price": "4 900 ₽",
+      "time": "90 мин",
+      "source": "babor-men/caring/face-body/body/saltpiling.html"
+    },
+    {
+      "group": "Лицо и тело",
+      "name": "Пенный пилинг с маслами",
+      "price": "8 300 ₽",
+      "time": "90 мин",
+      "source": "babor-men/caring/face-body/body/soappilling.html"
+    },
+    {
+      "group": "Лицо и тело",
+      "name": "SPA-программа",
+      "price": "8 800 ₽",
+      "time": "140 мин",
+      "source": "babor-men/caring/face-body/body/ocean.html"
+    }
+  ],
+  "equipment": [
+    {
+      "group": "Lumenis M22",
+      "name": "Фотоомоложение кожи",
+      "price": "от 6 600 ₽",
+      "time": "",
+      "source": "methods/modules.html"
+    },
+    {
+      "group": "Lumenis M22",
+      "name": "Фотоэпиляция",
+      "price": "от 1 700 ₽",
+      "time": "",
+      "source": "methods/modules.html"
+    },
+    {
+      "group": "Эндосфера",
+      "name": "Компрессионный массаж тела",
+      "price": "6 400 ₽",
+      "time": "",
+      "source": "methods/endosphere.html"
+    },
+    {
+      "group": "Эндосфера",
+      "name": "Компрессионный массаж лица",
+      "price": "4 900 ₽",
+      "time": "",
+      "source": "methods/endosphere.html"
+    }
+  ]
+}
