@@ -1,6 +1,7 @@
 import { directions, procedures, salon, type DirectionId } from './salon'
 import { homeUrl, imageUrl, pageUrl, serviceUrl } from './paths'
 import { PriceList } from './PriceList'
+import { Icon } from './Icon'
 
 export function ServicePage({ id, onBook }: { id: DirectionId, onBook: () => void }) {
   const direction = directions.find(item => item.id === id)!
@@ -19,7 +20,7 @@ export function ServicePage({ id, onBook }: { id: DirectionId, onBook: () => voi
           <p>{direction.description}</p>
           <div className="service-actions">
             <button className="pill dark-pill" onClick={onBook}>Записаться</button>
-            <a className="text-link" href="#prices">Смотреть цены <span aria-hidden="true">↓</span></a>
+            <a className="text-link" href="#prices">Смотреть цены <Icon name="arrow-down" /></a>
           </div>
         </div>
         <div className="service-intro-photo photo-window">
@@ -51,7 +52,7 @@ export function ServicePage({ id, onBook }: { id: DirectionId, onBook: () => voi
       <h2 id="related-title">Другие направления</h2>
       <nav aria-label="Другие услуги">
         {directions.filter(item => item.id !== id).map(item =>
-          <a key={item.id} href={serviceUrl(item.id)}>{item.name}<span aria-hidden="true">↗</span></a>)}
+          <a key={item.id} href={serviceUrl(item.id)}>{item.name}<Icon name="arrow-up-right" /></a>)}
       </nav>
     </section>
   </>

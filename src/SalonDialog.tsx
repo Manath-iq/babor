@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Icon } from './Icon'
 import { salon } from './salon'
 import { Star } from './Sections'
 
@@ -40,12 +41,12 @@ export function SalonDialog({ panel, onClose }: { panel: Panel, onClose: () => v
   return <dialog ref={dialog} className="panel" aria-labelledby="panel-title" onCancel={event => { event.preventDefault(); close() }}
     onClick={event => { if (event.target === dialog.current) close() }}>
     <div className="panel-inner">
-      <button className="close" aria-label="Закрыть" onClick={close}>×</button><Star />
+      <button className="close" aria-label="Закрыть" onClick={close}><Icon name="close" /></button><Star />
       <h2 id="panel-title" ref={heading} tabIndex={-1}>{panel.kind === 'gift' ? 'Заказать сертификат' : 'Запись в BABOR'}</h2>
         {panel.kind === 'gift' && <p className="gift-note">Позвоните или напишите администратору, чтобы выбрать сумму или услугу и договориться о получении.</p>}
         <p className="address">{salon.address}<br />{salon.hours}</p>
         <a className="phone" href={salon.tel}>{salon.phone}</a>
-        <div className="contact-links"><a href={salon.telegram}>Написать в Telegram ↗</a></div>
+        <div className="contact-links"><a href={salon.telegram}>Написать в Telegram <Icon name="arrow-up-right" /></a></div>
     </div>
   </dialog>
 }

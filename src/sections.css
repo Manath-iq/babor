@@ -43,7 +43,7 @@ section[id] { scroll-margin-block-start: 18px; }
 .direction[data-active="true"] .direction-body { grid-template-rows: 1fr; visibility: visible; }
 .direction-body p { color: var(--secondary); max-width: 43ch; }
 .text-link { display: inline-flex; align-items: baseline; gap: .65em; border-bottom: 1px solid currentColor; padding-bottom: 4px; font-size: 15px; }
-.text-link span { display: inline-block; transition: transform .2s ease-out; }
+.text-link .icon { transition: transform .2s ease-out; }
 .direction-body .text-link { margin: 12px 0 20px; }
 .method, .contacts { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(50px,8vw,156px); padding-block: var(--space); }
 .method-photo { aspect-ratio: 1.1; }
@@ -89,7 +89,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .dark-pill { background: var(--ink); color: white; }
 .dark-pill:hover { background: #47433d; }
 @media (hover: hover) and (pointer: fine) {
-  .text-link:hover span { transform: translate(2px,-2px); }
+  .text-link:hover .icon { transform: translate(2px,-2px); }
   .step-controls button:hover { background: #ece7df; }
   .social a:hover, footer a:hover, .contacts address a:hover { text-decoration: underline; text-underline-offset: 4px; }
 }

@@ -22,6 +22,10 @@ button { border: 0; background: none; padding: 0; cursor: pointer; }
 a { text-decoration: none; }
 button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline: 2px solid #665344; outline-offset: 5px; }
 img { display: block; }
+.icon { display: inline-block; width: 1.15em; height: 1.15em; flex: none; vertical-align: -.18em; pointer-events: none; }
+.close, .step-controls button { display: inline-grid; place-items: center; }
+.close .icon { width: 24px; height: 24px; }
+.contact-links a, .footer-links a { gap: .4em; }
 #home { container-type: inline-size; }
 .header {
   height: clamp(64px, 6.2cqw, 94px);

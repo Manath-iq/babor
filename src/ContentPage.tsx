@@ -1,4 +1,5 @@
 import { About, Contacts, Gift, Method } from './Sections'
+import { Icon } from './Icon'
 import { directions, salon } from './salon'
 import { pages, type PageId } from './pages'
 import { homeUrl, imageUrl, pageUrl, serviceUrl } from './paths'
@@ -19,7 +20,7 @@ export function ContentPage({ id, onBook, onGift }: { id: PageId, onBook: () => 
     {id === 'services' && <section className="service-catalog section-space" aria-label="Направления услуг">
       {directions.map(item => <a className="catalog-item" key={item.id} href={serviceUrl(item.id)}>
         <div className="photo-window"><img src={imageUrl(item.image + '.webp')} alt={item.alt} width="1152" height="864" loading="lazy" /></div>
-        <div className="catalog-title"><h2>{item.name}</h2><span aria-hidden="true">↗</span></div>
+        <div className="catalog-title"><h2>{item.name}</h2><Icon name="arrow-up-right" /></div>
         <p>{item.description}</p><span className="text-link">Процедуры и цены</span>
       </a>)}
     </section>}
@@ -43,7 +44,7 @@ export function ContentPage({ id, onBook, onGift }: { id: PageId, onBook: () => 
         <p>Позвоните или напишите администратору — он поможет с выбором услуги и записью.</p></div>
         <button className="pill dark-pill" onClick={onBook}>Записаться</button></section>
       <section className="contact-details section-space" aria-label="Информация о салоне"><p>ООО «Медицинский центр Бабор» · Лицензия ЛО-16-01-007569</p>
-        <a className="text-link" href={salon.privacy}>Политика конфиденциальности ↗</a></section>
+        <a className="text-link" href={salon.privacy}>Политика конфиденциальности <Icon name="arrow-up-right" /></a></section>
     </>}
   </div>
 }
